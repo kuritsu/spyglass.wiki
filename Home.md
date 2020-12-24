@@ -6,19 +6,18 @@
 Target of a monitoring operation.
 
 Fields
-- Alias (in the form /Parent1/Parent2/TargetAlias)
+- Id (in the form /Parent1/Parent2/TargetAlias)
 - Description: Description of the target
 - Url: URL of the target 
-- View (Displays the target status)
-  - Image primary (url)
-  - Image secondary (url)
-  - Color primary (if Image primary defined, ignored)
-  - Color secondary (If Image secondary defined, ignored)
-  - Display: Percent, GreenRed
-- Status (0 - 100)
-- Critical (boolean/yes, no)
+- View: Displays the target status
+  - ImageBig (url)
+  - ImageSmall (url)
+  - ColorBig (if ImageBig defined, ignored)
+  - ColorSmall (If ImageSecondary defined, ignored)
+- Status (0 - 100, 0 displays as red, 1-99 yellow, 100 green)
 - StatusDescription (String)
-- Monitor (Gets the status of the target, when using a pull strategy)
+- Critical (boolean/yes, no): Indicates that it will set its parent's status to 0 if it is not in 100.
+- Monitor (Gets the status of the target, when using a pull strategy, optional)
   - MonitorId (Id of the monitor)
   - Params (Monitor parameters)
     - ParamName: Value
@@ -28,12 +27,13 @@ Fields
 Monitors a target. Returns a value from 0 to 100.
 
 Fields
-- Type: DockerRun (docker run container), KubeRun (k8s run container), Serverless (for AWS Lambdas and Azure Functions), Shell (for local shell command)
+- Id: Monitor Id
+- Type: Docker (docker run container), K8S (k8s run container), Serverless (for AWS Lambdas and Azure Functions), Shell (for local shell command)
 - Cron: Frequency described in Cron format. (Default: */1 * * * * - every minute)
 - Definition: Monitor definition, depending on the type.
-  - (DockerRun, KubeRun) Image: Image name
-  - (DockerRun, KubeRun) Entrypoint: Entry point
-  - (DockerRun, KubeRun) Env: List of environment variables
+  - (Docker, K8S) Image: Image name
+  - (Docker, K8S) Entrypoint: Entry point
+  - (Docker, K8S) Env: List of environment variables
     - ParamName: Value
     - ParamName: "${param}"
   - (Serverless, AWS) LambdaArn: ARN of lambda function
@@ -45,10 +45,9 @@ Fields
     - ParamName: Value
     - ParamName: "${param}"
 
-
 ### Permissions
 
-By default, all resources created inherit as Readers and Writers (user group list), the user group defined by the created by user.
+By default, all resources created get as Readers and Writers (user group list) the user group of the owner user.
 This can be changed at creation time, specifying Readers and Writers list on the resource definition.
 
 ### User
@@ -57,8 +56,6 @@ A single user on the system. Once created, a user group named after the user is 
 
 ### User groups
 
-A user group is created by a user, which also it can change the list of Writers (User groups get All as Readers, everyone can read)
+A user group is created by a user, which also it can change the list of Writers (User groups always has "All" as Readers, everyone can read)
 A user can add/remove other users (except the owner) or user groups to a user group.
-
-
 
