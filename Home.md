@@ -40,8 +40,8 @@ Fields
     - Event: Full JSON of the event info to pass to the function.
   - (Serverless, Azure) AzureFunc: URL of azure function
     - Body: Full JSON of the body to pass to the function.
-  - (Shell): Command: Full command to run in the default shell.
-  - (Shell): Env: List of environment variables to pass to the shell command.
+  - (Shell) Command: Full command to run in the default shell.
+  - (Shell) Env: List of environment variables to pass to the shell command.
     - ParamName: Value
     - ParamName: "${param}"
 
