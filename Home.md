@@ -58,7 +58,7 @@ A single user on the system. Once created, a user group named after the user is 
 ### User groups
 
 A user group is created by a user, which also it can change the list of Writers (User groups get All as Readers, everyone can read)
-A user can add other users or user groups to a user group.
+A user can add/remove other users (except the owner) or user groups to a user group.
 
 
 
