@@ -5,7 +5,7 @@
 ### Target
 Target of a monitoring operation.
 
-Fields
+Fields:
 - Id (in the form /Parent1/Parent2/TargetAlias)
 - Description: Description of the target
 - Url: URL of the target 
@@ -26,7 +26,7 @@ Fields
 ### Monitor
 Monitors a target. Returns a value from 0 to 100.
 
-Fields
+Fields:
 - Id: Monitor Id
 - Type: Docker (docker run container), K8S (k8s run container), Serverless (for AWS Lambdas and Azure Functions), Shell (for local shell command)
 - Cron: Frequency described in Cron format. (Default: */1 * * * * - every minute)
@@ -54,8 +54,16 @@ This can be changed at creation time, specifying Readers and Writers list on the
 
 A single user on the system. Once created, a user group named after the user is created as well.
 
+Fields:
+- UserEmail: Serves as email and user account ID.
+- FullName
+
 ### User groups
 
 A user group is created by a user, which also it can change the list of Writers (User groups always has "All" as Readers, everyone can read)
 A user can add/remove other users (except the owner) or user groups to a user group.
+
+Fields:
+- Name
+- Users: List of users belonging to the group
 
