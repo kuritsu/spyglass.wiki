@@ -29,7 +29,7 @@ Monitors a target. Returns a value from 0 to 100.
 Fields:
 - Id: Monitor Id
 - Type: Docker (docker run container), K8S (k8s run container), Serverless (for AWS Lambdas and Azure Functions), Shell (for local shell command)
-- Cron: Frequency described in Cron format. (Default: */1 * * * * - every minute)
+- Schedule: Frequency described in Cron format. (Default: */1 * * * * - every minute)
 - Definition: Monitor definition, depending on the type.
   - (Docker, K8S) Image: Image name
   - (Docker, K8S) Entrypoint: Entry point
